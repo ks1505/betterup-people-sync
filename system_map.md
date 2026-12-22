@@ -1,4 +1,4 @@
-# BetterUp People Technology Systems Map & Architecture Strategy
+# BUp People Technology Systems Map & Architecture Strategy
 
 > **Role**: AI Automation Engineer Take-Home Exercise  
 > **Author**: Engineering Candidate  
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary & Context
 
-BetterUp is experiencing rapid hiring growth. Onboarding a single team member requires orchestrating data and permissions across six distinct systems: **Ashby (ATS)**, **Workday (HRIS)**, **Okta & Lumos (Identity & Governance)**, **ExpoIT (Equipment/Hardware Logistics)**, **Slack / Google Workspace (Communication & Productivity)**, and a **Cohort Tracker (Operations)**.
+BUp is experiencing rapid hiring growth. Onboarding a single team member requires orchestrating data and permissions across six distinct systems: **Ashby (ATS)**, **Workday (HRIS)**, **Okta & Lumos (Identity & Governance)**, **ExpoIT (Equipment/Hardware Logistics)**, **Slack / Google Workspace (Communication & Productivity)**, and a **Cohort Tracker (Operations)**.
 
 Currently, this cross-system coordination relies on manual hand-offs and point-to-point scripts. This document presents a comprehensive systems map of the onboarding landscape, diagnoses current system failure modes, defines our strategic choice of the highest-leverage engineering slice, and outlines the target architecture powering our working prototype.
 
@@ -58,7 +58,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- |
 | **Ashby** | Applicant Tracking System (ATS) | Candidate Profile, Signed Offer, Start Date, Personal Email, Address | Recruiter / Candidate | Workday, ExpoIT |
 | **Workday** | System of Record (HRIS) | Employee ID, Legal Name, Tax Location, Compensation, Cost Center | Ashby | Okta/Lumos, Cohort Tracker |
-| **Okta / Lumos** | Identity & Access Governance (IdP/IGA) | Corporate Email (@betterup.co), SSO Identity, Role-based App Access | Workday | Google Workspace, Slack |
+| **Okta / Lumos** | Identity & Access Governance (IdP/IGA) | Corporate Email (@bup.co), SSO Identity, Role-based App Access | Workday | Google Workspace, Slack |
 | **ExpoIT** | Hardware Logistics & IT Fulfillment | Laptop Tier, Serial Number, Delivery Tracking, Shipping Address | Ashby / Hiring Form | Employee (Home Address) |
 | **Slack / GSuite** | Comms & Workspaces | Welcome Messages, Manager Briefings, Onboarding Channel | Okta | Hiring Manager, Onboarding Buddy |
 | **Cohort Tracker**| Operational Onboarding Dashboard | Start Date Cohort, Orientation Status, SLA Milestones | All Systems | People Ops Team |
