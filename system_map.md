@@ -6,35 +6,7 @@
 > **Deliverable**: Systems Map, Failure Mode Analysis, and Strategic Slice Selection  
 
 
----
 
-## 3. Failure Vectors & Breakage Analysis
-
-Why does the current manual and point-to-point process break? We identified **4 primary architectural failure vectors**:
-
-```mermaid
-graph TD
-    subgraph FV1["Failure Vector 1: Post-Offer Change Propagation Drift"]
-        F1A["Candidate pushes start date by 2 weeks in Ashby"] --> F1B["Workday start date remains unchanged"]
-        F1B --> F1C["Okta activates account 2 weeks early"]
-        F1C --> F1D["Laptop delivered to empty office/old date"]
-    end
-
-    subgraph FV2["Failure Vector 2: Off-Cycle Hire Blind Spots"]
-        F2A["Executive / Contractor created directly in Workday"] --> F2B["No Ashby record exists"]
-        F2B --> F2C["Bypasses ExpoIT & Cohort Tracker completely"]
-    end
-
-    subgraph FV3["Failure Vector 3: Bad Data Cascades"]
-        F3A["Typo in Ashby address: 'Apt 4B' missing, ZIP invalid"] --> F3B["Flows straight to ExpoIT shipping API"]
-        F3B --> F3C["FedEx delivery fails 2 days before Start Date"]
-    end
-
-    subgraph FV4["Failure Vector 4: Unmonitored SLA Gate Breaches"]
-        F4A["IT Hardware form submitted < 3 days before start"] --> F4B["Standard 7-day hardware SLA breached"]
-        F4B --> F4C["Day 1 hire has no laptop; manual fire-fighting"]
-    end
-```
 
 ---
 
